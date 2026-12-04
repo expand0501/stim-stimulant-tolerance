@@ -49,6 +49,8 @@ In `mod.json`, readme title + history, script header, both text files (comment l
   LF: check with `file` before building.
 
 ## Test results
+- 1.0.3, 2026-12-05, profile `Claude Test`, save `claude_test` (`-Isolated`), live-linked source, Anomaly QUARK (`AnomalyDX11AVX.exe`, Modded Exes 2026.11.21), run `20261205-023830`. Six behavior scenarios passed (77 checks). Startup passed 16 checks and failed two stale 1.0.2 version assertions. The log identified the loaded script as 1.0.3, and the source and ZIP both contain matching 1.0.3 strings. The runner now compares version headers directly. The game log had zero Lua errors or engine FATALs. Visual tooltips and the base `G.A.M.M.A` profile still need a separate check.
+
 - 0.1.0 in profile `v31.1 - radiation rework` (Expand: "works fine so far", log 2026-11-13): dose scaling matches
   the formula exactly (energy drink 900 -> 900 / 825; adrenalin 4000 -> 2070 / 743; small item 100 -> 30),
   multiplier 2000. Fake sections apply. No errors.
