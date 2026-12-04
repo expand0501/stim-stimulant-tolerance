@@ -42,6 +42,8 @@ In `mod.json`, readme title + history, script header, both text files (comment l
 - Use message: `actor_menu.set_msg` (center screen, not PDA). Off by default (Expand). No other item-use script in
   either profile shows a center message.
 
+- 1.0.3 previews the quantized dose through the same calculation used by item use, then caps it at current sleepiness. The use message reports measured rest and compares it with a zero-tolerance dose at the same sleepiness in Only reduced doses mode. The footer hook records the property-list boundary even when the line is hidden. The default tolerance recovery of 750 points per hour is independent of the sleep dialog's bedding rates.
+
 - Logging: Anomaly's `printf` only fills in `%s`, so `log`/`dbg` format with `string.format` first (0.1.1 fix).
 - Game files are CRLF in the working copy (repo stores LF, `.gitattributes` `text=auto`). The Edit tool may write
   LF: check with `file` before building.

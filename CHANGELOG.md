@@ -1,5 +1,6 @@
 # Changelog - S.T.I.M. Stimulant Tolerance Immersion Mod by Expand
 
+- 1.0.3: show the rest a dose can actually give in the tooltip and Rest row, and report the rest received in the on-use message. Preserve the tooltip line's placement when re-enabling it in MCM. Correct the documentation for the default tolerance recovery rate.
 - 1.0.2: tooltip wording: "Stimulant tolerance: 24%, current effectiveness: 60%" / "Толерантность к стимуляторам: 24%,
   текущая эффективность: 60%" (colons instead of dashes, no trailing period).
   Run automatically 2026-11-26 (in-game suite `stim`, profile `Claude Test`, installed zip, save `claude_test`;

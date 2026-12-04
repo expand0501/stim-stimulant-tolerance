@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.2 -->
+<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.3 -->
 <string_table>
 	<string id="ui_mcm_menu_stim_tolerance">
 		<text>S.T.I.M.</text>
@@ -40,7 +40,7 @@
 		<text>Снятие толерантности за час сна (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate_desc">
-		<text>Каждый час сна снимает столько толерантности (в % от полного отдыха). 7.5 = столько, сколько сон восстанавливает за час в G.A.M.M.A. Выше = короткий сон снимает больше.</text>
+		<text>Каждый час сна снимает столько толерантности в процентах от полной шкалы сонливости. По умолчанию — 7,5% (750 очков) в час. Чем выше значение, тем больше толерантности снимает короткий сон.</text>
 	</string>
 
 	<string id="ui_mcm_stim_tolerance_display_title">
@@ -50,7 +50,7 @@
 		<text>Строка в подсказке</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_tooltip_line_desc">
-		<text>Строка в подсказке средств от усталости: ваша толерантность к стимуляторам и эффект предмета прямо сейчас. Толерантность 100% = стимуляторы не действуют.</text>
+		<text>Показывает толерантность к стимуляторам и сколько отдыха предмет даст сейчас, в процентах от полного эффекта. Толерантность 100% = стимуляторы не действуют.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_tt_off">
 		<text>Выкл.</text>
@@ -71,7 +71,7 @@
 		<text>Сообщение при использовании</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_use_message_desc">
-		<text>Короткий текст на экране после приёма средства от усталости: эффект дозы и толерантность после неё.</text>
+		<text>Показывает полученный отдых в процентах от полного эффекта дозы и толерантность после приёма. В режиме «Только ослабленные дозы» сообщение появляется, если толерантность уменьшила полученный отдых.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_msg_off">
 		<text>Выкл.</text>

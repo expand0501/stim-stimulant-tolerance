@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand  v1.0.2  (for G.A.M.M.A.)
+-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand  v1.0.3  (for G.A.M.M.A.)
 --
 -- Rest boosters (coffee, energy drinks, cocaine, epinephrine, cigarettes...)
 -- lose strength the more rest they gave you since your last sleep.
@@ -142,10 +142,24 @@ local function deliver(r, n)
 	return out
 end
 
--- effectiveness (0..1) of a dose with nominal n points right now
-local function dose_ratio(n)
-	if n <= 0 then return 1 end
-	return deliver(tolerance, n) / n
+-- Return the applied LTX magnitude and, for a reduced dose, its fake-item units.
+local function dose_amount(strength, nominal)
+	if not scaling_ok then return strength end
+	local ratio = deliver(tolerance, nominal) / nominal
+	if ratio >= 0.9995 then return strength end
+	local units = floor(strength * ratio / STEP + 0.5)
+	return units * STEP, units
+end
+
+local function preview_ratio(eat)
+	local nominal = -eat * mul
+	local applied = dose_amount(-eat, nominal)
+	local rest = applied * mul
+	local ass = actor_status_sleep
+	if db.actor and ass and ass.get_last_sleep then
+		rest = min(rest, ass.get_last_sleep() or 0)
+	end
+	return rest / nominal
 end
 
 local function pct(x)
@@ -200,13 +214,14 @@ local function apply_units(units)
 	end
 end
 
-local function show_message(ratio)
-	if use_message == 0 or (use_message == 1 and ratio >= 0.995) then
-		return
-	end
+local function show_message(got, before, nominal)
+	if use_message == 0 then return end
 	if not (actor_menu and actor_menu.set_msg) then return end
+	local effect = pct(got / nominal)
+	-- Only report a reduction if it changes the displayed percentage.
+	if use_message == 1 and effect >= pct(min(before, nominal) / nominal) then return end
 	local gc = game.translate_string
-	local text = gc("st_stim_msg_effect") .. " " .. pct(ratio) .. "%, " .. gc("st_stim_msg_tolerance") .. " " .. tolerance_pct() .. "%"
+	local text = gc("st_stim_msg_effect") .. " " .. effect .. "%, " .. gc("st_stim_msg_tolerance") .. " " .. tolerance_pct() .. "%"
 	actor_menu.set_msg(1, text, 4)
 end
 
@@ -227,21 +242,15 @@ local function stim_item_use(item, ...)
 
 	local before = ass.get_last_sleep() or 0
 	local nominal = -eat * mul
-	local ratio = dose_ratio(nominal)
-	local applied
-	if ratio >= 0.9995 or not scaling_ok then
+	local applied, units = dose_amount(-eat, nominal)
+	if units == nil then
 		orig_item_use(item, ...)
-		applied = -eat
-	else
-		local units = floor(-eat * ratio / STEP + 0.5)
-		if units > 0 then
-			apply_units(units)
-		end
-		applied = units * STEP
+	elseif units > 0 then
+		apply_units(units)
 	end
 
 	local after = ass.get_last_sleep() or 0
-	local got = before - after
+	local got = max(0, before - after)
 	if got > 0 then
 		tolerance = min(tolerance + got, SCALE)
 		-- learn the multiplier from a dose that was not cut by the sleepiness floor
@@ -253,8 +262,8 @@ local function stim_item_use(item, ...)
 		end
 	end
 	dbg("dose [%s]: nominal %.0f, effect %d%%, got %.0f, tolerance %.0f (%d%%), mul %.0f",
-		sec, nominal, pct(ratio), got, tolerance, tolerance_pct(), mul)
-	show_message(ratio)
+		sec, nominal, pct(got / nominal), got, tolerance, tolerance_pct(), mul)
+	show_message(got, before, nominal)
 end
 
 --------------------------------------------------------------------------------
@@ -277,7 +286,7 @@ local function build_line(sec)
 	if not eat then return nil end
 	if tooltip_line == 1 and tolerance <= 0 then return nil end
 	init_colors()
-	local ratio = dose_ratio(-eat * mul)
+	local ratio = preview_ratio(eat)
 	local gc = game.translate_string
 	return (ratio >= 0.995 and clr_bul_ok or clr_bul_low) .. "  \149 " .. clr_txt .. " "
 		.. gc("st_stim_tt_tolerance") .. ": " .. clr_val .. tolerance_pct() .. "%" .. clr_txt
@@ -294,6 +303,7 @@ local heads = {}           -- ring of recent heads (strings)
 local heads_nl = {}        -- head needs a "\\n" before our line
 local heads_pos = 0
 local sfind, ssub = string.find, string.sub
+local last_in, last_line, last_out
 
 local function remember_head(head)
 	for i = 1, HEADS_MAX do
@@ -302,6 +312,7 @@ local function remember_head(head)
 	heads_pos = heads_pos % HEADS_MAX + 1
 	heads[heads_pos] = head
 	heads_nl[heads_pos] = not sfind(head, "\\n%s*$")
+	last_in = nil
 end
 
 -- length of the head in s and whether it needs a line break, or nil
@@ -319,7 +330,7 @@ end
 
 local function stim_footer(obj, sec, str, ...)
 	local res = orig_footer(obj, sec, str, ...)
-	if not enabled or tooltip_line == 0 or type(str) ~= "string" or type(res) ~= "string"
+	if type(str) ~= "string" or type(res) ~= "string"
 		or type(sec) ~= "string" or not rest_eat(sec) then
 		return res
 	end
@@ -332,13 +343,11 @@ local function stim_footer(obj, sec, str, ...)
 		local p = sfind(res, "\\n \\n", n + 1, true)
 		if p then cut = p + 1 end        -- after the last generated bullet
 	end
-	if cut then
+	if cut and cut > 0 then
 		remember_head(ssub(res, 1, cut))
 	end
 	return res
 end
-
-local last_in, last_line, last_out
 
 local function insert_line(res, line)
 	if res == last_in and line == last_line then return last_out end
@@ -388,7 +397,7 @@ function stat_rest_value(obj, sec, ...)
 		return base
 	end
 	base = base or eat
-	return base * dose_ratio(-eat * mul)
+	return base * preview_ratio(eat)
 end
 
 local function stim_item_description(obj, str, ...)

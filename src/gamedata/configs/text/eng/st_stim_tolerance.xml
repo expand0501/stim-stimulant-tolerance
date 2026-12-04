@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.2 -->
+<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.3 -->
 <string_table>
 	<string id="ui_mcm_menu_stim_tolerance">
 		<text>S.T.I.M.</text>
@@ -40,7 +40,7 @@
 		<text>Tolerance removed per hour of sleep (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate_desc">
-		<text>Each hour of sleep removes this much tolerance (in % of full rest). 7.5 = the amount sleep restores per hour in G.A.M.M.A. Higher = a shorter sleep resets more.</text>
+		<text>Each hour of sleep removes this much tolerance as a percentage of the full sleepiness scale. The default is 7.5% (750 points) per hour. Higher values remove more tolerance during shorter sleeps.</text>
 	</string>
 
 	<string id="ui_mcm_stim_tolerance_display_title">
@@ -50,7 +50,7 @@
 		<text>Tooltip line</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_tooltip_line_desc">
-		<text>Line in the tooltip of rest boosters: your stimulant tolerance and the item's effect right now. Tolerance 100% = boosters do nothing.</text>
+		<text>Shows your stimulant tolerance and how much rest this item can give you right now, as a percentage of its full effect. Tolerance 100% = boosters do nothing.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_tt_off">
 		<text>Off</text>
@@ -71,7 +71,7 @@
 		<text>Message on use</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_use_message_desc">
-		<text>Short on-screen text after you use a rest booster: the effect of the dose and your tolerance after it.</text>
+		<text>Shows the rest you received as a percentage of the full dose and your tolerance after use. Only reduced doses shows a message when tolerance lowers the rest received.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_msg_off">
 		<text>Off</text>
