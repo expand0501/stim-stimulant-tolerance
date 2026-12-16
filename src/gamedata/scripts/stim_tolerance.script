@@ -151,12 +151,14 @@ local function dose_amount(strength, nominal)
 	return units * STEP, units
 end
 
-local function preview_ratio(eat)
+-- share of the nominal dose that survives tolerance; capped = also limited by
+-- the sleepiness left (what the dose really removes right now)
+local function preview_ratio(eat, tolerance_only)
 	local nominal = -eat * mul
 	local applied = dose_amount(-eat, nominal)
 	local rest = applied * mul
 	local ass = actor_status_sleep
-	if db.actor and ass and ass.get_last_sleep then
+	if not tolerance_only and db.actor and ass and ass.get_last_sleep then
 		rest = min(rest, ass.get_last_sleep() or 0)
 	end
 	return rest / nominal
@@ -286,11 +288,10 @@ local function build_line(sec)
 	if not eat then return nil end
 	if tooltip_line == 1 and tolerance <= 0 then return nil end
 	init_colors()
-	local ratio = preview_ratio(eat)
+	local ratio = preview_ratio(eat, true)
 	local gc = game.translate_string
 	return (ratio >= 0.995 and clr_bul_ok or clr_bul_low) .. "  \149 " .. clr_txt .. " "
-		.. gc("st_stim_tt_tolerance") .. ": " .. clr_val .. tolerance_pct() .. "%" .. clr_txt
-		.. ", " .. gc("st_stim_tt_effect") .. ": " .. clr_val .. pct(ratio) .. "% \\n"
+		.. gc("st_stim_tt_tolerance") .. ": " .. clr_val .. tolerance_pct() .. "% \\n"
 end
 
 -- Where the line goes: last in the item's property list. ui_item.build_desc_footer

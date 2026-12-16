@@ -96,9 +96,6 @@
 	<string id="st_stim_tt_tolerance">
 		<text>Толерантность к стимуляторам</text>
 	</string>
-	<string id="st_stim_tt_effect">
-		<text>текущая эффективность</text>
-	</string>
 	<string id="st_stim_msg_effect">
 		<text>Эффект дозы:</text>
 	</string>
