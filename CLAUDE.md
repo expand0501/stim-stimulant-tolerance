@@ -73,8 +73,7 @@ In `mod.json`, readme title + history, script header, both text files (comment l
   modes 0/1/2, stat row value scaled, message modes 0/1/2. Not covered: how it looks on screen, base GAMMA profile.
 
 ## Open items
-- 1.1.0 is not tested in game. The autotest runner (`tools/autotest/mod/gamedata/scripts/zzz_claude_autotest_stim.script`)
-  still sets the removed `full_zone` and moves sliders without `custom_balance`: adapt it before the next run (`tests.md`).
+- 1.1.0 is not tested in game; the autotest runner is adapted to it but has not been run yet.
 - 1.0.1/1.0.2 (tooltip line moved into the property list + new wording; 1.0.2 = final wording): placement and
   numbers pass the in-game suite (see Test results); not yet looked at by Expand on screen.
 - 1.0.0 = first release version (Expand's call), same code as 0.1.1 (log formatting + CRLF).
