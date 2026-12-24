@@ -1,4 +1,4 @@
-**S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.1**
+**S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.2**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -30,7 +30,7 @@ Example on Normal (player tired enough): coffee 100% / 85% / 65% / 49% / 37%; co
 
 **MCM (S.T.I.M. tab)**
 Enable, balance preset (Easy / Normal / Hard), custom balance, tooltip line (off / only with tolerance / always), current value in the Rest row, message on use (off / only reduced doses / every dose), debug log.
-Custom balance is off by default: the preset decides. Turn it on, apply and reopen the page to set the booster rest limit and the tolerance removed per hour of sleep yourself.
+Custom balance is off by default: the preset decides. Turn it on to set the booster rest limit and the tolerance removed per hour of sleep yourself.
 
 **Requirements and compatibility**
 - Needs the G.A.M.M.A. sleep system (actor_status_sleep.script from G.A.M.M.A. Sleep Balance, part of base G.A.M.M.A.).
@@ -43,6 +43,7 @@ Custom balance is off by default: the preset decides. Turn it on, apply and reop
 After loading a save, the log (Anomaly\appdata\logs) shows lines starting with [STIM].
 
 **Version history**
+- 1.1.2: the sliders appear as soon as "Custom balance" is ticked, on the same open page. The Default button also resets them.
 - 1.1.1: turning on "Custom balance" after picking Easy or Hard now starts from that preset's values instead of the Normal ones.
 - 1.1.0: one balance preset (Easy / Normal / Hard) instead of three sliders. Normal = the old defaults. The sliders for the booster rest limit and sleep recovery are hidden until "Custom balance" is on: if you changed them before, turn it on to use your values again. The full-strength zone is no longer a setting: it is always one fifth of the limit. The tooltip line shows only your tolerance.
 - 1.0.3: the tooltip, Rest row and on-use message account for current sleepiness and dose rounding. Re-enabling the tooltip line keeps it in the property list. Clarified the default tolerance recovery rate.

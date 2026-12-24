@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.1 -->
+<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.2 -->
 <string_table>
 	<string id="ui_mcm_menu_stim_tolerance">
 		<text>S.T.I.M.</text>
@@ -43,7 +43,7 @@
 		<text>Своя настройка баланса</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_custom_balance_desc">
-		<text>Выкл.: всё решает пресет. Вкл.: появляются ползунки и решают они. Чтобы увидеть их, примените и откройте страницу заново.</text>
+		<text>Выкл.: всё решает пресет. Вкл.: появляются ползунки и решают они.</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_limit">
 		<text>Предел бодрости от стимуляторов (%)</text>

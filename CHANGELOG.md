@@ -1,5 +1,7 @@
 # Changelog - S.T.I.M. Stimulant Tolerance Immersion Mod by Expand
 
+- 1.1.2: the sliders appear and disappear as soon as "Custom balance" is clicked, without Apply and reopening the page.
+  The Default button resets hidden sliders too. Offline test only (`tools\lua-test\mcm_balance_test.lua`).
 - 1.1.1: fix: "Custom balance" turned on after picking Easy or Hard starts from that preset's values; the sliders came
   up with the Normal ones, so the balance changed without a word. Offline test only (`tools\lua-test\mcm_balance_test.lua`).
 - 1.1.0: one balance preset, Easy / Normal / Hard (booster rest limit 70 / 50 / 30%, tolerance removed per hour of sleep
