@@ -24,7 +24,8 @@ In `mod.json`, readme title + history, script header, both text files (comment l
 - Tolerance = rest really received (get_last_sleep before/after). Effect 100% below zone, linear to 0 at limit,
   zone = 1/5 of limit (fixed, `ZONE_SHARE`), integrated over the dose: `x' = W - (W - x) * exp(-n / W)`, W = limit - zone.
 - Balance (1.1.0): preset `balance` (easy / normal / hard) sets `limit` and `sleep_rate`; the sliders show and count only with
-  `custom_balance` on. `defaults` and `presets` live in `stim_tolerance.script`; the MCM script reads them. Approved
+  `custom_balance` on. `defaults` and `presets` live in `stim_tolerance.script`; the MCM script reads them. A picked
+  preset also fills the hidden sliders (1.1.1, `fill_hidden_sliders`). Approved
   numbers and reasons: `docs/notes.md`.
 - Sleep (`actor_on_sleep(hours)`): tolerance -= hours * rate. No recovery while awake (Expand: against the goal).
 - Multiplier assumed 2000, learned from the first dose not cut by the sleepiness floor.
@@ -73,7 +74,7 @@ In `mod.json`, readme title + history, script header, both text files (comment l
   modes 0/1/2, stat row value scaled, message modes 0/1/2. Not covered: how it looks on screen, base GAMMA profile.
 
 ## Open items
-- 1.1.0 is not tested in game; the autotest runner is adapted to it but has not been run yet.
+- 1.1.0 and 1.1.1 are not tested in game (1.1.1: MCM page offline, root `tools/lua-test/mcm_balance_test.lua`); the autotest runner is adapted to it but has not been run yet.
 - 1.0.1/1.0.2 (tooltip line moved into the property list + new wording; 1.0.2 = final wording): placement and
   numbers pass the in-game suite (see Test results); not yet looked at by Expand on screen.
 - 1.0.0 = first release version (Expand's call), same code as 0.1.1 (log formatting + CRLF).

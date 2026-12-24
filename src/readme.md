@@ -1,4 +1,4 @@
-**S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.0**
+**S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.1**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -43,6 +43,7 @@ Custom balance is off by default: the preset decides. Turn it on, apply and reop
 After loading a save, the log (Anomaly\appdata\logs) shows lines starting with [STIM].
 
 **Version history**
+- 1.1.1: turning on "Custom balance" after picking Easy or Hard now starts from that preset's values instead of the Normal ones.
 - 1.1.0: one balance preset (Easy / Normal / Hard) instead of three sliders. Normal = the old defaults. The sliders for the booster rest limit and sleep recovery are hidden until "Custom balance" is on: if you changed them before, turn it on to use your values again. The full-strength zone is no longer a setting: it is always one fifth of the limit. The tooltip line shows only your tolerance.
 - 1.0.3: the tooltip, Rest row and on-use message account for current sleepiness and dose rounding. Re-enabling the tooltip line keeps it in the property list. Clarified the default tolerance recovery rate.
 - 1.0.2: tooltip wording: "Stimulant tolerance: 24%, current effectiveness: 60%".
