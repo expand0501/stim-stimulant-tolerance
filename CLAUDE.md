@@ -22,7 +22,10 @@ In `mod.json`, readme title + history, script header, both text files (comment l
 - Reduced dose = original function fed our fake sections (binary steps), same trick as Perk-Based Artefacts and
   Dynamic Anomalies Overhaul. Fake items from other mods are Lua tables and pass through (only userdata counts).
 - Tolerance = rest really received (get_last_sleep before/after). Effect 100% below zone, linear to 0 at limit,
-  integrated over the dose: `x' = W - (W - x) * exp(-n / W)`, W = limit - zone.
+  zone = 1/5 of limit (fixed, `ZONE_SHARE`), integrated over the dose: `x' = W - (W - x) * exp(-n / W)`, W = limit - zone.
+- Balance (1.1.0): preset `balance` (easy / normal / hard) sets `limit` and `sleep_rate`; the sliders show and count only with
+  `custom_balance` on. `defaults` and `presets` live in `stim_tolerance.script`; the MCM script reads them. Approved
+  numbers and reasons: `docs/notes.md`.
 - Sleep (`actor_on_sleep(hours)`): tolerance -= hours * rate. No recovery while awake (Expand: against the goal).
 - Multiplier assumed 2000, learned from the first dose not cut by the sleepiness floor.
 - Tooltip: wraps `ui_item.item_description` (no other mod patches it; engine looks it up by name every call; Lua
@@ -36,13 +39,13 @@ In `mod.json`, readme title + history, script header, both text files (comment l
   insert the fresh line at the end of a matching head; no match -> append at the end as before. Works in any wrapper
   order as long as footer wrappers keep the input as prefix (all GAMMA ones do; Perk-Based Artefacts prepends `\\n`
   only for artefacts). Last result cached by (input string, line).
-- Wording (1.0.2): "Толерантность к стимуляторам: X%, текущая эффективность: Y%" / "Stimulant tolerance: X%, current effectiveness: Y%" (no trailing period).
+- Wording (1.1.0): "Толерантность к стимуляторам: X%" / "Stimulant tolerance: X%" (no trailing period).
 - Tooltip shows tolerance as % of the limit (100% = boosters do nothing), because the Rest row uses different scales
   (Accurate Defense Values: 8750 = 100%; UI Rework: 10000 = 100%).
 - Use message: `actor_menu.set_msg` (center screen, not PDA). Off by default (Expand). No other item-use script in
   either profile shows a center message.
 
-- 1.0.3 previews the quantized dose through the same calculation used by item use, then caps it at current sleepiness. The use message reports measured rest and compares it with a zero-tolerance dose at the same sleepiness in Only reduced doses mode. The footer hook records the property-list boundary even when the line is hidden. The default tolerance recovery of 750 points per hour is independent of the sleep dialog's bedding rates.
+- 1.0.3 previews the quantized dose through the same calculation used by item use, then caps it at current sleepiness. The use message reports measured rest and compares it with a zero-tolerance dose at the same sleepiness in Only reduced doses mode. The footer hook records the property-list boundary even when the line is hidden. Tolerance recovery per hour is independent of the sleep dialog's bedding rates.
 
 - Logging: Anomaly's `printf` only fills in `%s`, so `log`/`dbg` format with `string.format` first (0.1.1 fix).
 - Game files are CRLF in the working copy (repo stores LF, `.gitattributes` `text=auto`). The Edit tool may write
@@ -70,6 +73,8 @@ In `mod.json`, readme title + history, script header, both text files (comment l
   modes 0/1/2, stat row value scaled, message modes 0/1/2. Not covered: how it looks on screen, base GAMMA profile.
 
 ## Open items
+- 1.1.0 is not tested in game. The autotest runner (`tools/autotest/mod/gamedata/scripts/zzz_claude_autotest_stim.script`)
+  still sets the removed `full_zone` and moves sliders without `custom_balance`: adapt it before the next run (`tests.md`).
 - 1.0.1/1.0.2 (tooltip line moved into the property list + new wording; 1.0.2 = final wording): placement and
   numbers pass the in-game suite (see Test results); not yet looked at by Expand on screen.
 - 1.0.0 = first release version (Expand's call), same code as 0.1.1 (log formatting + CRLF).

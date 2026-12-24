@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.3 -->
+<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.0 -->
 <string_table>
 	<string id="ui_mcm_menu_stim_tolerance">
 		<text>S.T.I.M.</text>
@@ -24,23 +24,38 @@
 	<string id="ui_mcm_stim_tolerance_balance_title">
 		<text>Balance</text>
 	</string>
-	<string id="ui_mcm_stim_tolerance_full_zone">
-		<text>Full-strength zone (%)</text>
+	<string id="ui_mcm_stim_tolerance_balance">
+		<text>Balance preset</text>
 	</string>
-	<string id="ui_mcm_stim_tolerance_full_zone_desc">
-		<text>Rest (in % of full rest) that boosters give at full strength after you wake up. After that they start to weaken. Higher = more full-strength doses per day.</text>
+	<string id="ui_mcm_stim_tolerance_balance_desc">
+		<text>How long boosters can replace sleep. Easy: they weaken later, can give up to 70% of full rest between sleeps, and short sleep clears tolerance faster. Normal: up to 50%. Hard: they weaken quickly, give at most 30%, and tolerance needs long sleep to clear.</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_easy">
+		<text>Easy</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_normal">
+		<text>Normal</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_hard">
+		<text>Hard</text>
+	</string>
+	<string id="ui_mcm_stim_tolerance_custom_balance">
+		<text>Custom balance</text>
+	</string>
+	<string id="ui_mcm_stim_tolerance_custom_balance_desc">
+		<text>Off: the preset decides. On: the sliders are shown and decide. Apply and open the page again to see them.</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_limit">
 		<text>Booster rest limit (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_limit_desc">
-		<text>Total rest (in % of full rest) boosters can give before sleep; at this point they stop working. Between the full-strength zone and this limit their effect falls linearly. Higher = longer without sleep.</text>
+		<text>Total rest (in % of full rest) boosters can give before sleep; at this point they stop working. The first fifth of it comes at full strength, then their effect falls linearly. Higher = longer without sleep.</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate">
 		<text>Tolerance removed per hour of sleep (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate_desc">
-		<text>Each hour of sleep removes this much tolerance as a percentage of the full sleepiness scale. The default is 7.5% (750 points) per hour. Higher values remove more tolerance during shorter sleeps.</text>
+		<text>Each hour of sleep removes this much tolerance, as a percentage of the full sleepiness scale. Higher = short sleep clears more tolerance.</text>
 	</string>
 
 	<string id="ui_mcm_stim_tolerance_display_title">
@@ -50,7 +65,7 @@
 		<text>Tooltip line</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_tooltip_line_desc">
-		<text>Shows your stimulant tolerance and how much rest this item can give you right now, as a percentage of its full effect. Tolerance 100% = boosters do nothing.</text>
+		<text>Shows your stimulant tolerance on rest boosters. 100% = boosters do nothing.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_tt_off">
 		<text>Off</text>

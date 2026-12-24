@@ -11,10 +11,11 @@ you have to sleep.
 ## Features
 
 - Boosters work at full strength at first, then their effect falls until it reaches 0% at the booster rest limit
-  (default 50% of full rest between two sleeps).
+  (50% of full rest between two sleeps on Normal).
+- One balance preset: Easy, Normal or Hard; "Custom balance" in MCM opens the sliders.
 - Every rest booster counts, including cigarettes and tea; weak items add little tolerance.
-- Sleep removes tolerance (7.5% per hour by default); there is no recovery while awake.
-- Tooltip line with your tolerance and the item's current effect; the Rest row shows what the item gives right now.
+- Sleep removes tolerance (7.5% per hour on Normal); there is no recovery while awake.
+- Tooltip line with your tolerance; the Rest row shows what the item gives right now.
 - Everything configurable in MCM. Event-driven, no per-frame work.
 
 ## Installation (Mod Organizer 2)
@@ -51,10 +52,11 @@ do not use it commercially and keep the same license.
 ### Возможности
 
 - Сначала стимуляторы действуют в полную силу, затем их эффект падает до 0% на пределе бодрости от стимуляторов
-  (по умолчанию 50% полного отдыха между двумя снами).
+  (на обычном пресете 50% полного отдыха между двумя снами).
+- Один пресет баланса: лёгкий, обычный или сложный; «Своя настройка баланса» в MCM открывает ползунки.
 - Учитываются все средства от усталости, включая сигареты и чай; слабые добавляют мало привыкания.
-- Сон снимает привыкание (по умолчанию 7,5% в час); без сна оно не проходит.
-- Строка в подсказке показывает ваше привыкание и текущий эффект предмета; строка «Отдых» в характеристиках —
+- Сон снимает привыкание (на обычном пресете 7,5% в час); без сна оно не проходит.
+- Строка в подсказке показывает ваше привыкание; строка «Отдых» в характеристиках —
   сколько предмет даёт прямо сейчас.
 - Всё настраивается в MCM. Работает только по событиям, без нагрузки каждый кадр.
 

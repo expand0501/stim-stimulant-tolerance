@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.0.3 -->
+<!-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand 1.1.0 -->
 <string_table>
 	<string id="ui_mcm_menu_stim_tolerance">
 		<text>S.T.I.M.</text>
@@ -24,23 +24,38 @@
 	<string id="ui_mcm_stim_tolerance_balance_title">
 		<text>Баланс</text>
 	</string>
-	<string id="ui_mcm_stim_tolerance_full_zone">
-		<text>Зона полной силы (%)</text>
+	<string id="ui_mcm_stim_tolerance_balance">
+		<text>Пресет баланса</text>
 	</string>
-	<string id="ui_mcm_stim_tolerance_full_zone_desc">
-		<text>Сколько бодрости (в % от полного отдыха) стимуляторы дают в полную силу после пробуждения. Дальше они начинают слабеть. Выше = больше полноценных доз в день.</text>
+	<string id="ui_mcm_stim_tolerance_balance_desc">
+		<text>Как долго стимуляторы могут заменять сон. Лёгкий: они слабеют позже, дают до 70% полного отдыха между снами, а короткий сон быстрее снимает толерантность. Обычный: до 50%. Сложный: они быстро слабеют, дают не больше 30%, а толерантность снимает только долгий сон.</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_easy">
+		<text>Лёгкий</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_normal">
+		<text>Обычный</text>
+	</string>
+	<string id="ui_mcm_lst_stim_tolerance_hard">
+		<text>Сложный</text>
+	</string>
+	<string id="ui_mcm_stim_tolerance_custom_balance">
+		<text>Своя настройка баланса</text>
+	</string>
+	<string id="ui_mcm_stim_tolerance_custom_balance_desc">
+		<text>Выкл.: всё решает пресет. Вкл.: появляются ползунки и решают они. Чтобы увидеть их, примените и откройте страницу заново.</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_limit">
 		<text>Предел бодрости от стимуляторов (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_limit_desc">
-		<text>Сколько всего бодрости (в % от полного отдыха) стимуляторы могут дать до сна; на этом пределе они перестают действовать. Между зоной полной силы и пределом эффект падает линейно. Выше = дольше без сна.</text>
+		<text>Сколько всего бодрости (в % от полного отдыха) стимуляторы могут дать до сна; на этом пределе они перестают действовать. Первая пятая часть даётся в полную силу, дальше эффект падает линейно. Выше = дольше без сна.</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate">
 		<text>Снятие толерантности за час сна (%)</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_sleep_rate_desc">
-		<text>Каждый час сна снимает столько толерантности в процентах от полной шкалы сонливости. По умолчанию — 7,5% (750 очков) в час. Чем выше значение, тем больше толерантности снимает короткий сон.</text>
+		<text>Столько толерантности снимает каждый час сна, в процентах от полной шкалы сонливости. Выше = короткий сон снимает больше толерантности.</text>
 	</string>
 
 	<string id="ui_mcm_stim_tolerance_display_title">
@@ -50,7 +65,7 @@
 		<text>Строка в подсказке</text>
 	</string>
 	<string id="ui_mcm_stim_tolerance_tooltip_line_desc">
-		<text>Показывает толерантность к стимуляторам и сколько отдыха предмет даст сейчас, в процентах от полного эффекта. Толерантность 100% = стимуляторы не действуют.</text>
+		<text>Показывает вашу толерантность на средствах от усталости. 100% = они не действуют.</text>
 	</string>
 	<string id="ui_mcm_lst_stim_tolerance_tt_off">
 		<text>Выкл.</text>

@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand  v1.0.3  (for G.A.M.M.A.)
+-- S.T.I.M. - Stimulant Tolerance Immersion Mod by Expand  v1.1.0  (for G.A.M.M.A.)
 --
 -- Rest boosters (coffee, energy drinks, cocaine, epinephrine, cigarettes...)
 -- lose strength the more rest they gave you since your last sleep.
@@ -7,8 +7,8 @@
 -- Tolerance = rest points (0..10000, the sleep script's scale) that boosters
 -- really gave you since your last sleep (measured before/after each dose, so
 -- a dose taken while almost fully rested adds almost nothing).
--- Effectiveness: 100% while tolerance < "full-strength zone", then falls
--- linearly to 0% at the "booster rest limit". It is applied continuously over
+-- Effectiveness: 100% while tolerance < one fifth of the "booster rest limit",
+-- then falls linearly to 0% at the limit. It is applied continuously over
 -- the dose (closed form below), so one big dose = many small doses.
 -- Sleep removes tolerance per slept hour. No recovery while awake.
 --
@@ -31,10 +31,12 @@
 local MCM_ID = "stim_tolerance"
 local MOD_NAME = "stim_tolerance"
 
--- defaults (used without MCM). Percent values are % of the full sleep scale.
-local defaults = {
+-- defaults (used without MCM; read by stim_tolerance_mcm). Percent values are %
+-- of the full sleep scale.
+defaults = {
 	enabled      = true,
-	full_zone    = 10,   -- % of booster rest at full strength
+	balance      = "normal", -- preset of the balance values
+	custom_balance = false, -- the sliders decide instead of the preset
 	limit        = 50,   -- % of booster rest at which boosters stop working
 	sleep_rate   = 7.5,  -- % tolerance removed per slept hour
 	tooltip_line = 1,    -- 0 = off, 1 = only with tolerance, 2 = always
@@ -43,6 +45,14 @@ local defaults = {
 	debug        = false,
 }
 
+-- Balance values per preset; Normal is the defaults table.
+presets = {
+	easy   = { limit = 70, sleep_rate = 12 },
+	normal = { limit = defaults.limit, sleep_rate = defaults.sleep_rate },
+	hard   = { limit = 30, sleep_rate = 4 },
+}
+
+local ZONE_SHARE = 0.2     -- share of the limit that boosters give at full strength
 local SCALE = 10000        -- sleepiness scale of actor_status_sleep
 local STEP = 0.0005        -- eat_sleepiness of fake section stim_rest_0
 local FAKE_BITS = 13       -- fake sections stim_rest_0 .. stim_rest_13
@@ -54,8 +64,8 @@ local sformat = string.format
 
 -- settings (points on the 0..10000 scale)
 local enabled = defaults.enabled
-local zone_pts = defaults.full_zone * 100
 local limit_pts = defaults.limit * 100
+local zone_pts = limit_pts * ZONE_SHARE
 local rate_pts = defaults.sleep_rate * 100
 local tooltip_line = defaults.tooltip_line
 local stat_row = defaults.stat_row
@@ -97,14 +107,15 @@ end
 
 local function apply_options()
 	enabled = get_config("enabled") and true or false
-	local zone = tonumber(get_config("full_zone")) or defaults.full_zone
-	local lim = tonumber(get_config("limit")) or defaults.limit
-	if lim <= zone then
-		lim = zone + 1
+	-- Saved sliders don't count without custom_balance: MCM doesn't update
+	-- hidden ones when a preset is picked.
+	local values = presets[get_config("balance")] or presets.normal
+	if get_config("custom_balance") then
+		values = { limit = tonumber(get_config("limit")), sleep_rate = tonumber(get_config("sleep_rate")) }
 	end
-	zone_pts = zone * 100
-	limit_pts = min(lim * 100, SCALE)
-	rate_pts = (tonumber(get_config("sleep_rate")) or defaults.sleep_rate) * 100
+	limit_pts = min((values.limit or defaults.limit) * 100, SCALE)
+	zone_pts = limit_pts * ZONE_SHARE
+	rate_pts = (values.sleep_rate or defaults.sleep_rate) * 100
 	tooltip_line = tonumber(get_config("tooltip_line")) or defaults.tooltip_line
 	stat_row = get_config("stat_row") and true or false
 	use_message = tonumber(get_config("use_message")) or defaults.use_message

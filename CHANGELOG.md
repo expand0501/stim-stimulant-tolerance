@@ -1,5 +1,10 @@
 # Changelog - S.T.I.M. Stimulant Tolerance Immersion Mod by Expand
 
+- 1.1.0: one balance preset, Easy / Normal / Hard (booster rest limit 70 / 50 / 30%, tolerance removed per hour of sleep
+  12 / 7.5 / 4%). Normal = the old defaults. The two sliders are hidden until "Custom balance" is on; **sliders changed
+  in an earlier version stop counting until it is on**. The full-strength zone slider is gone: the zone is always one
+  fifth of the limit (10% on Normal, as before).
+  The tooltip line shows only the tolerance, without the item's current effectiveness (the Rest row shows that).
 - 1.0.3: show the rest a dose can actually give in the tooltip and Rest row, and report the rest received in the on-use message. Preserve the tooltip line's placement when re-enabling it in MCM. Correct the documentation for the default tolerance recovery rate.
   In-game run 20261205-023830 (2026-12-05, isolated `claude_test` in `Claude Test`, 1.0.3 live link): all six behavior scenarios passed. Startup failed only two stale test-runner version assertions. Zero Lua errors or engine FATALs.
 - 1.0.2: tooltip wording: "Stimulant tolerance: 24%, current effectiveness: 60%" / "Толерантность к стимуляторам: 24%,
